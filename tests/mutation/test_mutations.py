@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from iata_edgd_battery_gate import (
+from iata_dgd import (
     BatteryItem,
     OverpackPackage,
     validate_battery_item,

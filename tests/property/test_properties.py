@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from iata_edgd_battery_gate import (
+from iata_dgd import (
     PI_RULES,
     BatteryItem,
     compute_q_value,

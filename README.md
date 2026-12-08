@@ -1,17 +1,47 @@
-# iata-edgd-battery-gate
+# `iata-dgd`
 
-Deterministic **IATA Dangerous Goods Regulations (DGR)** e-DGD & Lithium Battery Gate:
-- **UN 3480 / UN 3481 / UN 3090 / UN 3091 & PI 965-970 Validation**: Enforces Packing Instruction to UN Number mapping, Section (`IA`, `IB`, `I`, `II`) thresholds (Wh / Lithium grams), and `PAX` vs `CAO` (Cargo Aircraft Only) restrictions.
-- **State-of-Charge (`<= 30%` SoC) Gate**: Enforces mandatory `<= 30%` SoC on `UN3480` / `PI 965` shipments and checks `UN3481` / `PI 966` SoC declarations.
-- **Net-Weight & Overpack Q-Value Gate**: Validates per-package net weight limits, overpack `OVERPACK` marking, total net weight reconciliation, and `Q <= 1.0` compatibility.
-- **e-DGD XML Gate**: Safe XML parser (rejects `DOCTYPE`/`ENTITY`) validating IATA e-DGD consignment items and emitting a canonical SHA-256 declaration digest.
-- **MCP 2026-07-28 Stdio Server**: `iata-edgd-battery-gate-mcp` exposing 5 JSON-RPC 2.0 tools with a 4 MiB frame guard.
+![Version](https://img.shields.io/badge/version-0.1.1-blue)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 
-## Quick Start
+**IATA Dangerous Goods e-DGD & Lithium Battery Gate** — Stop air-cargo holds and IATA DGR fines before tendering freight. Validates IATA e-DGD XML, UN 3480/3481/3090 lithium battery <=30% SoC limits, PI 965-970 rules, and Q-value overpacks.
+
+## Why This Exists
+
+Airlines and freight forwarders reject shipments at the acceptance desk when UN 3480 lithium-ion cells exceed 30% state of charge, overpack Q-values exceed 1.0, or e-DGD XML violates PI 965-970 limits. One rejected consignment stalls air freight for days.
+
+## Quickstart & Verified Examples
+
+Install editable or from source in Python 3.11+:
 
 ```bash
-PYTHONPATH=src python -m iata_edgd_battery_gate.cli check-battery \
-  --un UN3480 --pi 965 --section IA --aircraft CAO --net-kg 12.5 --soc 28.0
-
-PYTHONPATH=src pytest -W error
+pip install -e .
+iata-dgd check-license --json
+python examples/quickstart.py
 ```
+
+Key capabilities:
+
+- **Zero Runtime Python Dependencies:** Runs on Python `>=3.11` standard library.
+- **Deterministic Validation:** Repeatable pass/fail outputs suited for CI/CD gates and pre-flight audits.
+- **MCP Server (`iata-dgd-mcp`):** Exposes deterministic validation tools over stdio MCP.
+
+## Technical Architecture & Specialist Reference
+
+See [docs/spec.md](docs/spec.md) for the full technical specification, schema rules, and exit codes.
+
+- `src/iata_dgd/__init__.py`: Public Python API (15 exported symbols).
+- `src/iata_dgd/cli.py`: CLI entrypoint supporting `check-battery, check-overpack, q-value, validate-edgd, check-license` subcommands.
+- `src/iata_dgd/mcp_server.py`: Stdio MCP server entrypoint (`iata-dgd-mcp`).
+- `examples/quickstart.py`: Runnable end-to-end verification script.
+- `tests/`: Unit, integration, property, and mutation/fuzz test suites.
+
+## When NOT to Use
+
+- **Not an Airline Acceptance System:** Pre-flights e-DGD XML and battery rules locally; carriers make final acceptance decisions.
+- **Not a Physical Packaging Certifier:** Verifies declared weights, SoC, and Q-values rather than UN box drop-test certification.
+- **Not a Full Hazmat ERP:** Focuses on IATA DGR lithium battery and e-DGD validation gates.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

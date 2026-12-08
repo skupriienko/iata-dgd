@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for iata-edgd-battery-gate."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for iata-dgd."""
 
 from __future__ import annotations
 
@@ -202,7 +202,7 @@ def handle_request(raw_line: str) -> dict[str, Any] | None:
                 "protocolVersion": MCP_PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": {
-                    "name": "iata-edgd-battery-gate-mcp",
+                    "name": "iata-dgd-mcp",
                     "version": __version__,
                 },
             },
@@ -258,7 +258,7 @@ def serve_stdio(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout) -> int:
 
 
 def main() -> int:
-    """Entrypoint for iata-edgd-battery-gate-mcp."""
+    """Entrypoint for iata-dgd-mcp."""
     return serve_stdio()
 
 

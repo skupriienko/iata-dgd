@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "iata-edgd-battery-gate"
-version = "0.1.0"
-description = "IATA Dangerous Goods e-DGD XSD and UN 3480/3481/3090 Lithium Battery SoC (<=30%), PI 965-970, and Net-Weight/Overpack Gate"
+name = "iata-dgd"
+version = "0.1.1"
+description = "Stop air-cargo holds and IATA DGR fines before tendering freight. Validates IATA e-DGD XML, UN 3480/3481/3090 lithium battery <=30% SoC limits, PI 965-970 rules, and Q-value overpacks."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -38,14 +38,14 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-iata-edgd-battery-gate = "iata_edgd_battery_gate.cli:main"
-iata-edgd-battery-gate-mcp = "iata_edgd_battery_gate.mcp_server:main"
+iata-dgd = "iata_dgd.cli:main"
+iata-dgd-mcp = "iata_dgd.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-iata_edgd_battery_gate = ["py.typed"]
+iata_dgd = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -62,3 +62,7 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 python_version = "3.11"
 strict = true
 warn_unused_configs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/iata_dgd"]
+tests_dir = ["tests"]

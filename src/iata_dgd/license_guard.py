@@ -1,4 +1,4 @@
-"""Open-core dual-contour license guard for iata-edgd-battery-gate."""
+"""Open-core dual-contour license guard for iata-dgd."""
 
 from __future__ import annotations
 

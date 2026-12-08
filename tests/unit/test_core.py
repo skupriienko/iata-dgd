@@ -7,7 +7,7 @@ import hmac
 
 import pytest
 
-from iata_edgd_battery_gate import (
+from iata_dgd import (
     BatteryItem,
     OverpackPackage,
     check_license,

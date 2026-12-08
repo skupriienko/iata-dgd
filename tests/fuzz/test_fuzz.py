@@ -5,8 +5,8 @@ from __future__ import annotations
 import json
 import random
 
-from iata_edgd_battery_gate import BatteryItem, validate_battery_item, validate_edgd_xml
-from iata_edgd_battery_gate.mcp_server import MAX_FRAME_BYTES, handle_request
+from iata_dgd import BatteryItem, validate_battery_item, validate_edgd_xml
+from iata_dgd.mcp_server import MAX_FRAME_BYTES, handle_request
 
 
 def test_fuzz_random_battery_inputs_never_crash() -> None:

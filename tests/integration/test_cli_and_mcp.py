@@ -6,8 +6,8 @@ import io
 import json
 from pathlib import Path
 
-from iata_edgd_battery_gate.cli import main as cli_main
-from iata_edgd_battery_gate.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from iata_dgd.cli import main as cli_main
+from iata_dgd.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def test_integration_cli_end_to_end(tmp_path: Path) -> None:

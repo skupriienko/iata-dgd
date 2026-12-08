@@ -1,4 +1,4 @@
-"""CLI entrypoint for iata-edgd-battery-gate."""
+"""CLI entrypoint for iata-dgd."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from .models import BatteryItem, OverpackPackage
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="iata-edgd-battery-gate",
+        prog="iata-dgd",
         description="IATA Dangerous Goods e-DGD & Lithium Battery Compliance Gate",
     )
     sub = parser.add_subparsers(dest="command", required=True)
