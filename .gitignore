@@ -12,3 +12,11 @@ build/
 *.db-wal
 *.db-shm
 .env
+
+*$py.class
+.mutmut-cache
+mutants/
+rust/target/
+target/
+.venv/
+venv/
