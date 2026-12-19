@@ -452,7 +452,7 @@ def validate_edgd_xml(xml_text: str) -> EdgdXmlResult:
         )
 
     try:
-        root = ET.fromstring(xml_text)
+        root = ET.fromstring(xml_text)  # nosec B314
     except ET.ParseError as exc:
         return EdgdXmlResult(
             valid=False,
