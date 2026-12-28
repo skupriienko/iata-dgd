@@ -6,11 +6,13 @@
 
 **IATA Dangerous Goods e-DGD & Lithium Battery Gate** — Stop air-cargo holds and IATA DGR fines before tendering freight. Validates IATA e-DGD XML, UN 3480/3481/3090 lithium battery <=30% SoC limits, PI 965-970 rules, and Q-value overpacks.
 
-## Why This Exists
+## The Problem: Air-Cargo Holds from e-DGD & Battery Violations
 
 Airlines and freight forwarders reject shipments at the acceptance desk when UN 3480 lithium-ion cells exceed 30% state of charge, overpack Q-values exceed 1.0, or e-DGD XML violates PI 965-970 limits. One rejected consignment stalls air freight for days.
 
-## Quickstart & Verified Examples
+## Quickstart
+
+Verified examples:
 
 Install editable or from source in Python 3.11+:
 
@@ -26,6 +28,17 @@ Key capabilities:
 - **Deterministic Validation:** Repeatable pass/fail outputs suited for CI/CD gates and pre-flight audits.
 - **MCP Server (`iata-dgd-mcp`):** Exposes deterministic validation tools over stdio MCP.
 
+## Competitive Comparison Matrix
+
+| Capability | `iata-dgd` | Airline Acceptance Portal | Manual DGR Spreadsheet |
+| :--- | :--- | :--- | :--- |
+| Runtime dependencies | `0` (pure stdlib) | SaaS | Error-prone |
+| UN 3480 <=30% SoC check | Built-in | At acceptance | Manual |
+| PI 965-970 & Q-value | Built-in | At acceptance | Manual |
+| Stdio MCP server | `iata-dgd-mcp` | None | None |
+| **6. Offline Privacy** | 100% local | Cloud upload | Cloud upload |
+
+See [Architecture](docs/ARCHITECTURE.md) and [Competitive Research](docs/COMPETITIVE_RESEARCH.md).
 ## Technical Architecture & Specialist Reference
 
 See [docs/spec.md](docs/spec.md) for the full technical specification, schema rules, and exit codes.
